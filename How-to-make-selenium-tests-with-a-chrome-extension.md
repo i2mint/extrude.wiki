@@ -1,0 +1,4 @@
+Get the extension for chrome here:
+https://chrome.google.com/webstore/detail/selenium-ide/mooikfkahbdckldjjndioackbalphokd
+
+Then start chrome, start the extension and provide a name for the project, name for the test and the url of the streamlit app. From there you can press the record button and all the actions made on the app will be recorded and converted into a language (whatever that is, I don't know). After you stop the recording, you can click right on the name of the test and export it as a python pytest. I was not able to run the test directly but the steps of the test can be copied/pasted in a pytest somewhere else (see for example: https://github.com/i2mint/crude/blob/6cd621b0fab2ed6f6e61f64215d597d33e7dc7ae/crude/ca/selenium_chris_playground.py)
