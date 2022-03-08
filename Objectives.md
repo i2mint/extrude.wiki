@@ -76,3 +76,7 @@ Being able to deploy (web, docker...) the apps so others can play with it:
 deploy_ws_to_web(ws_app, root_url, ...)
 deploy_streamlit_app_to_web(streamlit_app, root_url, ...)
 ```
+
+# Related
+- architecture: https://github.com/i2mint/front/wiki/Front-Design-Notes
+- User story test driven development: https://github.com/i2mint/front/wiki/Dated-Notes#ustdd-user-story-test-driven-development
