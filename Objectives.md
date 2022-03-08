@@ -1,3 +1,4 @@
+
 _Note: To simplify the description here, we'll use concrete objects and particular names, 
 but the general function of these should be considered to understand the fuller scope of the effort. 
 For example, we'll talk of `dag`, but it's general function is 
@@ -25,7 +26,53 @@ dag = code_to_dag(src_to_model_outputs, ...)
 that gives us a working scaffolding that enables coordination of different team members. 
 
 We want to be able to create different python objects from this `dag` such as 
-visualization objects (such as `dag.dot_digraph()`) or dag's where we injected the 
-- functions needed (here `get_wfs`, `chunk_waveforms`, `compute_fvs`, and `model_outputs`) 
-to carry out or test use case in various environments (python REPL, CLI, web service, GUI)
-- `app` objects, which wrap our dag along with all the necessary information to dispatch and deploy it 
+visualization objects (such as `dag.dot_digraph()`) or injecting dependencies so the dag 
+can operate and be tested, or making `app` objects that we can deploy.
+
+
+- dag's where we injected the need dependencies functions (here `get_wfs`, `chunk_waveforms`, `compute_fvs`, and `model_outputs`) to carry out or test use case in various environments (python REPL, CLI, web service, GUI)
+- `app` objects, which wrap our dag along with all the necessary information to dispatch and deploy it
+
+Inject the need dependencies functions (here `get_wfs`, `chunk_waveforms`, `compute_fvs`, 
+to create a `core_dag` that can be used to operate with and build tests with.
+
+that we'll use to operate, and test use case (and "sub use cases") 
+by running dag
+
+```python
+def test_src_to_model_outputs(dag):
+    """A test that reflects the main uses of the dag"""
+    model_outputs = dag(src_to_wf, data_src, chunker, featurizer, model)
+    assert model_outputs
+    # involve sub-dags too (closer to "unit tests")
+    chks = dag[:'chks'](src_to_wf, data_src, chunker)
+    assert chks
+    fvs = dag['chks':'fvs'](chks, featurizer)
+    assert fvs
+
+# inject the "services" (dependency inject lingo) dag needs to do what you want
+core_dag = inject_dependencies(dag, needed_concrete_functions)
+# operated with that dag, and be able to run tests with it.
+test_src_to_model_outputs(core_dag)
+```
+
+Make `app` objects, which wrap our dag along with all the necessary information 
+to dispatch and deploy it.
+
+```python
+ws_app = mk_webservice_app(core_dag, **ws_wrapper_configs)
+test_src_to_model_outputs(ws_app.ws_dag)  # test with the webservice dag
+
+streamlit_app = mk_streamlit_app(core_dag, **streamlit_wrapper_configs)
+test_src_to_model_outputs(streamlit_app.ws_dag)  # test with the gui
+
+streamlit_app = mk_streamlit_app(core_dag, **streamlit_wrapper_configs)
+test_src_to_model_outputs(streamlit_app.ws_dag)  # test with the gui
+```
+
+Being able to deploy (web, docker...) the apps so others can play with it:
+
+```python
+deploy_ws_to_web(ws_app, root_url, ...)
+deploy_streamlit_app_to_web(streamlit_app, root_url, ...)
+```
