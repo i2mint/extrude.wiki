@@ -87,3 +87,4 @@ deploy_streamlit_app_to_web(streamlit_app, root_url, ...)
 # Related
 - architecture: https://github.com/i2mint/front/wiki/Front-Design-Notes
 - User story test driven development: https://github.com/i2mint/front/wiki/Dated-Notes#ustdd-user-story-test-driven-development
+- An earlier sprint proposal: https://github.com/i2mint/front/wiki/Dated-Notes#tw-2022-01-06
