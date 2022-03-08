@@ -1,3 +1,10 @@
+Extrude is meant to enable the creation of frameworks to minimize the boilerplate needed to assemble components into apps that can be deployed. It is not meant to be used to create production apps, but proof of concept apps that can be used as a function point of departure 
+in creating production apps. How much of the proof of concept can be reused in prod depends on the context. 
+Extrude wants to:
+- Enable easier collaboration (see arguments made by tools like swagger for example) by providing a way to express use cases in code and inject the services it needs, and deploy apps, as a separate concern
+- Allow us to be more agile in getting tools in the hands of at least our internal non-developers
+- Give us a common concrete goal (building up a towards a full framework for our business) to shed light on the reusable components we have, need, or need to review. It's those reusable components that are what we actually use in prod.
+
 
 _Note: To simplify the description here, we'll use concrete objects and particular names, 
 but the general function of these should be considered to understand the fuller scope of the effort. 
