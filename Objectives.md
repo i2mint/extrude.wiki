@@ -37,7 +37,7 @@ visualization objects (such as `dag.dot_digraph()`) or injecting dependencies so
 can operate and be tested, or making `app` objects that we can deploy.
 
 
-- dag's where we injected the need dependencies functions (here `get_wfs`, `chunk_waveforms`, `compute_fvs`, and `model_outputs`) to carry out or test use case in various environments (python REPL, CLI, web service, GUI)
+- dag's where we injected the need dependencies functions (here `get_wfs`, `chunk_waveforms`, `compute_fvs`, and `compute_model_outputs `) to carry out or test use case in various environments (python REPL, CLI, web service, GUI)
 - `app` objects, which wrap our dag along with all the necessary information to dispatch and deploy it
 
 Inject the need dependencies functions (here `get_wfs`, `chunk_waveforms`, `compute_fvs`, 
