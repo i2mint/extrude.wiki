@@ -84,6 +84,17 @@ deploy_ws_to_web(ws_app, root_url, ...)
 deploy_streamlit_app_to_web(streamlit_app, root_url, ...)
 ```
 
+# Vision
+
+Build up towards a framework/platform that would enable both better separation of concerns as well as alignment/communication
+of concerns. A system that would allow
+- each to agree on a goal (the use cases),
+- have an exact definition of the components, their interfaces, and their relationships (the mesh/DAG)
+- have a computable/automatic definition of "done" (the use cases tests)
+- have a way to "deploy" the use cases to their target interfaces (CLI, webservice, GUI)
+... so that everyone can work on their part with easier integration of what they do to the whole.
+
+
 # Related
 - architecture: https://github.com/i2mint/front/wiki/Front-Design-Notes
 - User story test driven development: https://github.com/i2mint/front/wiki/Dated-Notes#ustdd-user-story-test-driven-development
