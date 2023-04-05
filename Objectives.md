@@ -14,6 +14,7 @@ Or we will talk of `app`, but it's general function is
 "an object that holds all or most of the information we need to deploy/make an actual 
 user-oriented application"._
 
+
 We'd like to be able to start with a use case, expressed in some subset of python, such as:
 
 ```python
@@ -33,8 +34,8 @@ dag = code_to_dag(src_to_model_outputs, ...)
 that gives us a working scaffolding that enables coordination of different team members. 
 
 We want to be able to create different python objects from this `dag` such as 
-visualization objects (such as `dag.dot_digraph()`) or injecting dependencies so the dag 
-can operate and be tested, or making `app` objects that we can deploy.
+visualization objects (such as `dag.dot_digraph()` -- see [image generated here](#dag-image)) 
+or injecting dependencies so the dag can operate and be tested, or making `app` objects that we can deploy.
 
 
 - dag's where we injected the need dependencies functions (here `get_wfs`, `chunk_waveforms`, `compute_fvs`, and `compute_model_outputs `) to carry out or test use case in various environments (python REPL, CLI, web service, GUI)
@@ -99,3 +100,8 @@ of concerns. A system that would allow
 - architecture: https://github.com/i2mint/front/wiki/Front-Design-Notes
 - User story test driven development: https://github.com/i2mint/front/wiki/Dated-Notes#ustdd-user-story-test-driven-development
 - An earlier sprint proposal: https://github.com/i2mint/front/wiki/Dated-Notes#tw-2022-01-06
+
+# <a id="dag-image"></a> `src_to_model_outputs.dot_digraph()`
+
+<img width="367" alt="image" src="https://user-images.githubusercontent.com/1906276/230038562-1d6ce3c1-f496-465a-92dc-e46b91c3ea28.png"
+
