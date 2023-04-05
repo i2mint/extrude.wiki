@@ -103,5 +103,5 @@ of concerns. A system that would allow
 
 # <a id="dag-image"></a> `src_to_model_outputs.dot_digraph()`
 
-<img width="367" alt="image" src="https://user-images.githubusercontent.com/1906276/230038562-1d6ce3c1-f496-465a-92dc-e46b91c3ea28.png"
+<img width="367" alt="image" src="https://user-images.githubusercontent.com/1906276/230038562-1d6ce3c1-f496-465a-92dc-e46b91c3ea28.png">
 
